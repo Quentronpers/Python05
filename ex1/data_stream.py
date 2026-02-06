@@ -7,7 +7,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/05 14:02:06 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/06 09:55:17 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/06 10:31:50 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -383,7 +383,7 @@ def main():
 
     print("Initializing Transaction Stream...")
     trans = TransactionStream("TRANS_001")
-    t_stats = sensor.get_stats()
+    t_stats = trans.get_stats()
     print(f"Stream ID: {t_stats['stream_id']}, Type: {t_stats['type']}")
     print(trans.process_batch([
         "buy: 100",
@@ -394,7 +394,7 @@ def main():
 
     print("Initializing Event Stream...")
     event = EventStream("EVENT_001")
-    e_stats = sensor.get_stats()
+    e_stats = event.get_stats()
     print(f"Stream ID: {e_stats['stream_id']}, Type: {e_stats['type']}")
     print(event.process_batch([
         "login",
