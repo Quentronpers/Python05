@@ -7,7 +7,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/05 10:08:20 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/05 13:39:43 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/09 11:02:20 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -86,17 +86,14 @@ class NumericProcessor(DataProcessor):
         Returns:
             bool: True if the data is valid, False otherwise.
         """
-        try:
-            if not isinstance(data, list):
-                return False
-            for num in data:
-                int(num)
-            if len(data) >= 0:
-                print("Validation: Numeric data verified")
-                return True
+        if not isinstance(data, list):
             return False
-        except (ValueError, TypeError):
-            return False
+
+        if all(isinstance(x, (int, float)) for x in data):
+            print("Validation: Numeric data verified")
+            return True
+
+        return False
 
 
 class TextProcessor(DataProcessor):
